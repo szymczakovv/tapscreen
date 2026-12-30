@@ -1,0 +1,24 @@
+# Wi-Fi password, SSH keys
+screen/secrets/*
+!screen/secrets/*.example
+screen/strip/strip.conf
+
+# Build output
+bin/
+obj/
+screen/downloads/
+screen/linux-build/out/
+screen/panel/assets/gen/
+screen/panel/build/
+screen/ssh-build/dropbear*
+screen/strip/build/
+screen/strip/tools/bqcc-bl
+screen/strip/tools/mcud
+
+*.bin
+*.img
+__pycache__/
+
+# Local only
+backup/
+projekt-panelu/

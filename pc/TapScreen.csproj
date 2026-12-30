@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>TapScreen</AssemblyName>
+    <AssemblyTitle>Tap Screen</AssemblyTitle>
+    <Product>Tap Screen</Product>
+    <RootNamespace>Panel</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\panel.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>pl</SatelliteResourceLanguages>
+    <NoWarn>CA1416;WFO0003</NoWarn>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\*.ttf;Assets\*.png;Assets\panel.ico" />
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" /><Using Include="System.IO" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Push button on the back (short press, reported by the MCU to mcud): screen off / on.
+# The panel program does it: it turns the light off and paints black. Do not blank fb0 here: waking it makes the
+# display driver forget the 32-bit colours and the picture comes back garbled.
+# Installed as /usr/libexec/bqcc-button; mcud runs it with argument "short".
+p=$(cat /var/run/panel.pid 2>/dev/null)
+case "$(readlink /proc/${p:-0}/exe)" in /usr/bin/deskstrip*) kill -USR1 "$p" && exit 0 ;; esac
+# an older panel program: only the light
+S=/tmp/bqcc-screen-off
+if [ -e $S ]; then /usr/bin/bqcc-bl on; rm -f $S; else /usr/bin/bqcc-bl off; touch $S; fi
