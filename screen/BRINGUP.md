@@ -218,3 +218,11 @@ The AIC8800 driver's default debug level prints a line for nearly every received
 about 9 ms on the 115200 baud console. Sending 600 KB to the screen took 2-3 s, with the messages off 0.3-0.8 s.
 `strip.init` now sets `aicwf_dbg_level` to 1 and turns power saving off (no measurable difference). Both have to wait for
 the first connection, set earlier in the boot they do not stick.
+
+## Bluetooth off (2026-12-30)
+
+A phone paired with the stock firmware kept connecting (a `4D 59` / `49 41` pair of D4 frames about every 50 s) although
+only Linux was running: Bluetooth is handled by the companion MCU's own firmware, not by the SoC or the NOR flash.
+`strip.init` sends it `AT#CD` (drop the link) and `AT#CB` (refuse connections) in D4 frames, the stock "Bluetooth off"
+sequence known from the HZ-B500 driver. The MCU does not remember it, so it is sent at every start. The connections
+stopped. `AT#CA` allows them again.

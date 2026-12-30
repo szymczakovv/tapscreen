@@ -4,6 +4,9 @@ START=99
 USE_PROCD=1
 
 start_service() {
+	# Bluetooth lives in the separate audio chip, which lets paired phones connect on its own.
+	# Drop the current link (AT#CD), then refuse connections (AT#CB).
+	printf '\002\200\324\007AT#CD\r\n\145\002\200\324\007AT#CB\r\n\143' > /dev/ttyS1
 	# Both only stick once Wi-Fi is connected. The driver logs almost every packet to the serial console,
 	# about 9 ms each: level 1 is errors only.
 	(
