@@ -24,7 +24,8 @@
  *   noarea L
  *   prog X Y W H POS DUR PLAYING  song progress
  *   mascot MOOD X Y MSPERLOOP     -1 hides it
- *   ping | bye
+ *   ping
+ *   ready | bye                   show the panel | the standby view
  *
  * Screen to PC: hello VERSION, sum ID HASH.., dn/up/tap/hold ID [fraction], page S I, wake, pong
  */

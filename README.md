@@ -1,7 +1,8 @@
 # tapscreen
 
 A cheap 10.26" CarPlay screen (BQCC, 1600×600 touch) turned into a desk panel for Windows: Spotify, app and shortcut
-keys, mic mute, headphone and mouse battery, Claude Code status. Without the PC it shows a clock, calendar and weather.
+keys, mic mute, headphone and mouse battery, Claude Code status. Without the PC, or while it is locked or asleep, it shows
+a clock, calendar and weather.
 
 ![The screen on a desk](docs/photo.png)
 

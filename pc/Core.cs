@@ -116,6 +116,7 @@ public sealed class Core
         _slow.Start();
         Microsoft.Win32.SystemEvents.PowerModeChanged += (_, e) =>
         {
+            Log.Write("power: " + e.Mode);
             if (e.Mode == Microsoft.Win32.PowerModes.Suspend)
                 Link.Bye();
             else if (e.Mode == Microsoft.Win32.PowerModes.Resume)
@@ -123,6 +124,18 @@ public sealed class Core
                 Link.Drop();
                 _ui.BeginInvoke(() => Bat.Again());
             }
+        };
+        Microsoft.Win32.SystemEvents.SessionSwitch += (_, e) =>
+        {
+            if (e.Reason is not(Microsoft.Win32.SessionSwitchReason.SessionLock or Microsoft.Win32.SessionSwitchReason.SessionUnlock))
+                return;
+            bool on = e.Reason == Microsoft.Win32.SessionSwitchReason.SessionLock;
+            Log.Write(on ? "windows locked" : "windows unlocked");
+            _ui.BeginInvoke(() =>
+                            {
+                                Scene.Lock(on);
+                                Light();
+                            });
         };
         Microsoft.Win32.SystemEvents.TimeChanged += (_, _) => _ui.BeginInvoke(() => Scene.Clock(S));
     }

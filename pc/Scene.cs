@@ -22,7 +22,7 @@ public sealed class Scene(Link link)
     public (long pos, long dur, bool play, DateTime at) Prog;
     public event Action? Drawn;
     readonly Dictionary<string, uint> _there = [];
-    bool _live;
+    bool _live, _locked;
 
     public static readonly Rect Grid = new(1061, 25, 514, 414);
     public static Rect KeyRect(int i) => new(1080 + 123 * (i % 4), 44 + 130 * (i / 4), 108, 112);
@@ -209,7 +209,17 @@ public sealed class Scene(Link link)
         Areas(s);
         SendMascot();
         SendProg();
-        link.Send("ready", "ready");
+        SendView();
+    }
+
+    // while Windows is locked the screen shows its standby view, but still gets the pictures, so the panel is back at once
+    void SendView() => link.Send("view", _locked ? "bye" : "ready");
+
+    public void Lock(bool on)
+    {
+        _locked = on;
+        if (_live)
+            SendView();
     }
 
     public void Off() => _live = false;
